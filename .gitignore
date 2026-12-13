@@ -1,0 +1,21 @@
+# raw downloads from SEC EDGAR (about 1.1 GB); rebuild with the scripts in src/
+data/raw/
+data/tender_passages.csv
+data/*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Lean build
+lean/.lake/
+lean/lake-manifest.json

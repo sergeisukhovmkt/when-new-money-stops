@@ -1,0 +1,13 @@
+{
+ "funds": 200,
+ "paths": 12000,
+ "broken": 0,
+ "lowest": 5.7494750446614575e-05,
+ "lowest_partial": 0.0,
+ "zero_inflow_negative_just_below": 200,
+ "zero_inflow_positive_just_above": 200,
+ "critical_inflow": {
+  "0.32%": 0.01233,
+  "0.40%": 0.00564
+ }
+}

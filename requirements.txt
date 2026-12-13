@@ -1,0 +1,6 @@
+# Tested with Python 3.10.11 and the versions noted.
+numpy>=2.0        # 2.2.6
+pandas>=2.0       # 2.3.3
+scipy>=1.11       # 1.15.3
+matplotlib>=3.8   # 3.10.9
+sympy>=1.12       # 1.14.0, symbolic check of Theorem 2(i) only

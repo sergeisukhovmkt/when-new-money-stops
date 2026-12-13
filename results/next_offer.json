@@ -1,0 +1,10 @@
+{
+ "offers": 130,
+ "funds": 27,
+ "same": 115,
+ "larger": 8,
+ "smaller": 7,
+ "funds_never_changed": 20,
+ "requests_twice_offer": 77,
+ "of_them_same": 68
+}

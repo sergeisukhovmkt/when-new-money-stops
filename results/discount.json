@@ -1,0 +1,368 @@
+{
+ "delta": 0.0035,
+ "market": {
+  "credit": 0.11,
+  "private equity and other": 0.09,
+  "infrastructure and real assets": 0.09,
+  "real estate": 0.32
+ },
+ "all": {
+  "funds": 140,
+  "q": [
+   0.0,
+   0.042,
+   0.168,
+   0.263,
+   0.567
+  ],
+  "exposed": [
+   48,
+   0.171
+  ],
+  "exposed_surely": [
+   15,
+   0.068
+  ],
+  "safe_surely": [
+   40,
+   0.526
+  ],
+  "unclear": [
+   85,
+   0.406
+  ]
+ },
+ "mostly_unpriced": {
+  "funds": 97,
+  "q": [
+   0.0,
+   0.092,
+   0.189,
+   0.28,
+   0.625
+  ],
+  "exposed": [
+   25,
+   0.128
+  ],
+  "exposed_surely": [
+   10,
+   0.074
+  ],
+  "safe_surely": [
+   37,
+   0.629
+  ],
+  "unclear": [
+   50,
+   0.297
+  ]
+ },
+ "credit": {
+  "funds": 92,
+  "q": [
+   0.0,
+   0.044,
+   0.162,
+   0.249,
+   0.59
+  ],
+  "exposed": [
+   32,
+   0.148
+  ],
+  "exposed_surely": [
+   7,
+   0.03
+  ],
+  "safe_surely": [
+   23,
+   0.547
+  ],
+  "unclear": [
+   62,
+   0.424
+  ]
+ },
+ "private equity and other": {
+  "funds": 30,
+  "q": [
+   0.036,
+   0.177,
+   0.21,
+   0.331,
+   0.571
+  ],
+  "exposed": [
+   4,
+   0.016
+  ],
+  "exposed_surely": [
+   1,
+   0.001
+  ],
+  "safe_surely": [
+   15,
+   0.619
+  ],
+  "unclear": [
+   14,
+   0.38
+  ]
+ },
+ "infrastructure and real assets": {
+  "funds": 10,
+  "q": [
+   0.038,
+   0.064,
+   0.091,
+   0.318,
+   0.454
+  ],
+  "exposed": [
+   4,
+   0.447
+  ],
+  "exposed_surely": [
+   0,
+   0.0
+  ],
+  "safe_surely": [
+   2,
+   0.31
+  ],
+  "unclear": [
+   8,
+   0.69
+  ]
+ },
+ "real estate": {
+  "funds": 8,
+  "q": [
+   0.0,
+   0.0,
+   0.0,
+   0.003,
+   0.071
+  ],
+  "exposed": [
+   8,
+   1.0
+  ],
+  "exposed_surely": [
+   7,
+   0.855
+  ],
+  "safe_surely": [
+   0,
+   0.0
+  ],
+  "unclear": [
+   1,
+   0.145
+  ]
+ },
+ "grid": {
+  "0.02": [
+   30,
+   0.104,
+   2,
+   0.011
+  ],
+  "0.05": [
+   37,
+   0.127,
+   3,
+   0.02
+  ],
+  "0.10": [
+   48,
+   0.17,
+   12,
+   0.04
+  ],
+  "0.15": [
+   60,
+   0.254,
+   24,
+   0.092
+  ],
+  "0.20": [
+   85,
+   0.614,
+   31,
+   0.117
+  ],
+  "0.30": [
+   112,
+   0.836,
+   81,
+   0.705
+  ]
+ },
+ "behaviour": {
+  "all": {
+   "exposed": 42,
+   "other": 79,
+   "at_cap": [
+    0.335,
+    0.244
+   ],
+   "ever": [
+    0.571,
+    0.658
+   ],
+   "p": 0.1286
+  },
+  "credit": {
+   "exposed": 27,
+   "other": 52,
+   "at_cap": [
+    0.251,
+    0.267
+   ],
+   "ever": [
+    0.481,
+    0.673
+   ],
+   "p": 0.8208
+  },
+  "positive_return": {
+   "exposed": 19,
+   "other": 79,
+   "at_cap": [
+    0.261,
+    0.244
+   ],
+   "ever": [
+    0.526,
+    0.658
+   ],
+   "p": 0.806
+  }
+ },
+ "at_cap_by_kind": {
+  "credit": 0.261,
+  "private equity and other": 0.204,
+  "infrastructure and real assets": 0.369,
+  "real estate": 0.557
+ },
+ "no_excess_return": {
+  "funds": 26,
+  "real_estate": 6,
+  "credit": 16
+ },
+ "buffer_at_discount": {
+  "0.05": [
+   0.0,
+   0.0,
+   0,
+   0
+  ],
+  "0.08": [
+   0.0772,
+   0.0,
+   0.00366,
+   0
+  ],
+  "0.11": [
+   0.3175,
+   0.1454,
+   0.01308,
+   0.00661
+  ],
+  "0.15": [
+   0.5301,
+   0.382,
+   0.01978,
+   0.01525
+  ],
+  "0.20": [
+   0.6932,
+   0.5777,
+   0.02438,
+   0.02118
+  ]
+ },
+ "real_estate_at": {
+  "0.05": [
+   7,
+   2
+  ],
+  "0.10": [
+   7,
+   5
+  ],
+  "0.32": [
+   8,
+   7
+  ]
+ },
+ "credit_at": {
+  "0.02": {
+   "exposed": 19,
+   "no_return": 16,
+   "surely": 0,
+   "nav": 0.075
+  },
+  "0.05": {
+   "exposed": 24,
+   "no_return": 16,
+   "surely": 1,
+   "nav": 0.084
+  },
+  "0.08": {
+   "exposed": 27,
+   "no_return": 16,
+   "surely": 4,
+   "nav": 0.123
+  },
+  "0.11": {
+   "exposed": 32,
+   "no_return": 16,
+   "surely": 7,
+   "nav": 0.148
+  },
+  "0.15": {
+   "exposed": 42,
+   "no_return": 16,
+   "surely": 14,
+   "nav": 0.285
+  },
+  "0.20": {
+   "exposed": 58,
+   "no_return": 16,
+   "surely": 21,
+   "nav": 0.723
+  }
+ },
+ "credit_no_return": 16,
+ "largest_credit": {
+  "name": "Cliffwater Corporate Lending Fund",
+  "D": 0.1928,
+  "share": 0.375
+ },
+ "baseline_break_even": [
+  0.0723,
+  0.0914
+ ],
+ "baseline_discount": 0.1068,
+ "floor_below_shock": {
+  "credit": [
+   16,
+   8
+  ],
+  "private equity and other": [
+   1,
+   1
+  ],
+  "infrastructure and real assets": [
+   3,
+   1
+  ],
+  "real estate": [
+   2,
+   2
+  ]
+ }
+}

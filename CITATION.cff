@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "When New Money Stops: Subscriptions, Buffers and Runs in Interval Funds"
+type: software
+authors:
+  - family-names: Sukhov
+    given-names: Sergei
+    affiliation: Market Microstructure Research Lab
+date-released: 2026-12-13
+license: MIT
+keywords:
+  - interval funds
+  - Rule 23c-3
+  - liquidity buffers
+  - redemption runs
+  - private credit
+preferred-citation:
+  type: report
+  title: "When New Money Stops: Subscriptions, Buffers and Runs in Interval Funds"
+  authors:
+    - family-names: Sukhov
+      given-names: Sergei
+      affiliation: Market Microstructure Research Lab
+  institution:
+    name: Market Microstructure Research Lab
+  year: 2026
+  month: 12
+  notes: Working paper

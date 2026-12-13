@@ -1,0 +1,68 @@
+{
+ "base": {
+  "n": 962,
+  "funds": 136,
+  "limit": -0.0248,
+  "se": 0.007,
+  "low": -0.0386,
+  "high": -0.0111,
+  "p_wild": 0.0015
+ },
+ "with_return": {
+  "n": 962,
+  "funds": 136,
+  "limit": -0.0248,
+  "se": 0.007,
+  "low": -0.0387,
+  "high": -0.011,
+  "p_wild": 0.0015
+ },
+ "no_lag": {
+  "n": 962,
+  "funds": 136,
+  "limit": -0.0262,
+  "se": 0.0072,
+  "low": -0.0405,
+  "high": -0.0119,
+  "p_wild": 0.001
+ },
+ "mean_next_inflow": {
+  "after_limit": 0.0555,
+  "otherwise": 0.1196,
+  "median_after_limit": 0.028,
+  "median_otherwise": 0.0833,
+  "quarters_at_limit": 317
+ },
+ "with_size": {
+  "n": 962,
+  "funds": 136,
+  "limit": -0.026,
+  "se": 0.0083,
+  "low": -0.0424,
+  "high": -0.0096
+ },
+ "no_fast_growers": {
+  "n": 630,
+  "funds": 83,
+  "limit": -0.0154,
+  "se": 0.0081,
+  "low": -0.0313,
+  "high": 0.0006
+ },
+ "funds_seen_in_both_states": {
+  "n": 621,
+  "funds": 69,
+  "limit": -0.0256,
+  "se": 0.0084,
+  "low": -0.0422,
+  "high": -0.009
+ },
+ "log_inflow": {
+  "n": 962,
+  "funds": 136,
+  "limit": -0.1998,
+  "se": 0.0714,
+  "low": -0.3411,
+  "high": -0.0585
+ }
+}

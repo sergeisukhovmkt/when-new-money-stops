@@ -1,0 +1,22 @@
+{
+ "funds_at_cap": 83,
+ "funds_with_request_passages": 49,
+ "quarters_at_cap_in_them": 250,
+ "read_by_eye": {
+  "funds": 15,
+  "quarters": 38,
+  "median_filled": 0.252
+ },
+ "caps_other_than_5": 3,
+ "spells_start_seen": 78,
+ "ended": 49,
+ "ongoing": 29,
+ "start_buffer": [
+  0.016,
+  0.031,
+  0.07,
+  0.107,
+  0.139
+ ],
+ "smallest_detectable_difference": 0.31
+}

@@ -1,0 +1,464 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,caption,xcolor}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}{Proposition}\newtheorem{corollary}{Corollary}\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\input{tables/numbers}\input{tables/funds_numbers}\input{tables/inflow_numbers}\input{tables/exposure_numbers}
+\newcommand{\om}{\omega}\newcommand{\oms}{\omega^{*}}\newcommand{\ka}{\kappa}\newcommand{\mh}{\hat\mu}
+\setlength{\parskip}{3pt}
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
+\title{When New Money Stops:\\ Subscriptions, Buffers and Runs in Interval Funds}
+\author{Sergei Sukhov\\ \small Market Microstructure Research Lab}
+\date{Working draft, December 2026}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+Interval funds promise to repurchase part of their shares every quarter while holding assets that are slow to sell. We ask what pays for these repurchases and what is left when new money stops. In quarters when repurchases reach the cap, new subscriptions cover \sbMed\% of repurchases at the median and \sbUsd\% in dollars; cash buffers cover \sbCash\%. Subscriptions fall as repurchases rise. With no subscriptions and every offer filled, the median fund's cash lasts \rwCash{} quarters, and \rwFour{} of \rwN{} funds, holding \rwFourNav\% of net assets, run out of assets with a market-based price within four quarters. A run model explains why subscriptions cannot be relied on even when they look ample: a newcomer who understands the fund does not buy into a run. For a fund that pays leavers from cash first, the buffer that rules out runs for every path of subscriptions is therefore the buffer needed with no subscriptions at all. Whether this matters for a fund depends on the discount at which it can sell. We measure part of that discount from \mkPairs{} pairs of marks of the same loan by different managers: a manager's own (Level 3) mark exceeds a quote by \mkMean\% on average and by \mkBad\% for troubled loans. At secondary-market prices all \dcRE{} real estate funds lie on the exposed side, \dcNegRE{} of them because their measured excess return is not positive; so do \dcCrExp{} of \dcCr{} credit funds, \cdNeg{} of them for the same reason. For credit the depth of the discount decides. Two large sales of private loans in 2026 were followed by falls in the sellers' net assets of \lsNewAll\% and \lsTcpAll\% of the loans' value, and the number of exposed credit funds goes from \cdTwo{} at a discount of 2\% to \cdTwenty{} at 20\%. For \dcUnclear{} of \dcN{} funds returns are too noisy to tell. Exposed funds do not reach their caps measurably more often than others.
+\end{abstract}
+
+\section{Introduction}
+An interval fund owns loans, property or private companies and promises to repurchase, usually every quarter, at least 5 percent of its shares at net asset value (NAV). Since 1993, Rule 23c-3 has required it to hold liquid assets worth the whole offer from the repurchase notice until the pricing date. In the autumn of 2026 the SEC proposed to replace this requirement with a principles-based standard. The release describes a ``multi-layered'' approach in which a fund meets repurchases from a combination of sources. The first one it lists is investor inflows (SEC, 2026).
+
+This paper asks what happens when that first layer is gone. It has five findings.
+\begin{enumerate}\itemsep1pt
+\item \textbf{New money pays most} (Section~\ref{sec:pay}). At the cap, subscriptions are the largest source of cash for repurchases and the buffer adds almost nothing. Funds keep buying assets even when inflows fall short.
+\item \textbf{New money shrinks as repurchases grow} (Section~\ref{sec:fade}). The decline follows the volume of repurchases; reaching the cap adds nothing we can measure.
+\item \textbf{Without it, funds differ widely} (Section~\ref{sec:runway}). With no subscriptions and every offer filled, the time until a fund must sell assets without a market-based price ranges from less than one quarter to beyond our ten-year horizon.
+\item \textbf{New money gives no guarantee} (Theorem~\ref{th:new}). Subscriptions that arrive whatever happens can replace a buffer. Subscriptions from investors who understand the fund cannot: a run is exactly the state in which a share is worth less than its price, so they stay away.
+\item \textbf{Exposure depends on the discount at which a fund can sell} (Section~\ref{sec:exposed}). We compute for each fund the largest discount its cap can bear and compare it with market prices. Real estate funds stand out, mostly because their recent returns were low.
+\end{enumerate}
+
+\paragraph{Related work.} The closest paper is Fang, Goldstein and Zeng (2026). For 52 semi-liquid business development companies (BDCs) they show that issuance falls when repurchases rise, that cash and repayments cannot cover repeated 5 percent redemptions, and that net outflows are met by loan sales, borrowing and delayed payment; they call inflows a fragile source of liquidity. We do not claim these observations as new. We add five things. Our funds are interval funds, whose offers are a fundamental policy that a board can suspend only in narrow circumstances, while BDC repurchases are discretionary. We measure, fund by fund, how long interval funds last without subscriptions. We document purchases during a line. We give an equilibrium reason why subscriptions cannot serve as a guarantee. And we compare marks of the same loan across managers to locate the funds for which the theory matters. Chernenko and Scharfstein (2025) stress-test BDCs without new equity and with four quarters of 5 percent redemptions from perpetual BDCs; our runway calculation carries a simpler version of that exercise to interval funds. Ewens and Faber (2026) study returns, fees and liquidity of interval and tender-offer funds. They note that net inflows stayed positive even in years of high excess demand and could absorb it, and that about 40\% of interval funds face excess demand in a given quarter; we measure how much inflows pay at the cap and what is left without them. Pegoraro, Shive and Zambrana (2026) study the performance of interval funds and report that 15\% of repurchase offers since 2010 were oversubscribed and 9\% were prorated; they do not ask what pays for repurchases. Woo (2026) finds that requests at ten BDCs jumped after the first prorations were announced in late March 2026.
+
+On theory, Zeng (2017) shows that an open-end fund's wish to rebuild its cash buffer can itself cause runs, and Giuzio et al.\ (2021) derive a socially optimal buffer; in neither is there a cap on total redemptions with pro rata fills. Morris, Shim and Shin (2017) study cash hoarding by asset managers. Couts (2025) finds that in private real estate funds liquidity restrictions protect against NAV timing while buffers do not; his two-period model has investors who react to stale prices but ignore the effect of their requests on the fund, so it has no runs. Huang and Keister (2025) design run-proof redemption fees. Matvos, Piskorski, Seru and Zhao (2026) model capped repurchases in private credit funds whose valuations respond slowly: informed investors redeem at the expense of those who stay, and smooth marks attract new capital. Their newcomers are drawn in by the marks; ours stay away from a line. We build on Sukhov (2026), where a cap works as a speed limit: a fund is run-proof for every investor base when its cap is below a floor $\ka_1$. That paper has neither cash nor subscriptions.
+
+\section{What pays for repurchases}\label{sec:pay}
+\paragraph{Data.} We take every fund that filed a repurchase notice (Form N-23c-3) between January 2024 and December 10, 2026, and all its public Form N-PORT reports since October 2023: 186 filers, 1,575 notices and 1,756 reports. The questions, the sample rules and the findings that would count against us were written down before any portfolio report was opened. The analysis of subscriptions came later, with its rules again fixed before its numbers were computed. Reverse repurchase agreements, which N-PORT files under repos, count as borrowing rather than cash, and redemptions reported with a minus sign are corrected. For returns we drop share classes whose monthly returns are net of a sales load charged again every month, classes that had not yet started, and reports with more than half of net assets in cash; this rule was added after the first results and lowers the number of funds exposed over the whole interval in Section~\ref{sec:exposed}. Two small feeder funds are in the sample beside their master funds.
+
+\paragraph{What funds hold.} The cross-section uses each fund's latest report since June 2026, for funds with net assets of at least 25 million US dollars: \dN{} funds with \dNav{} billion in total. As a check on coverage, all funds in our data hold \dEndB{} billion in \dEndBn{} funds around the end of 2025, against 131 billion of total assets in 148 funds counted by ICI (2026). The SEC release gives 101 billion in 139 funds for December 2025 from annual reports on Form N-CEN; this equals our total for the end of 2024, \dEndA{} billion, so it may reflect older reports. Of the \dN{} funds, \dFive{} offer 5\% each quarter. The median fund holds \dOm\% of NAV in cash and short-term investments (Table~\ref{tab:funds}), close to the medians of 5.2 to 5.9 percent that the SEC (2026) reports for 124 quarterly funds over a period in which about 87 percent of fund-quarters had net subscriptions. These are buffers of funds that were mostly growing. At the cap, with repayments of 1.5\% per quarter as in the calibration below, such a buffer lasts \dLast{} quarters. In \dBelow{} funds cash is less than one offer, so they rely on other liquid assets or credit lines to meet the current rule.
+
+\begin{table}[t]\centering\small
+\caption{Interval funds, percentiles across funds, latest report since June 2026. Excess return, \% per quarter: three times the mean monthly total return of the fund less the 13-week Treasury bill yield, per unit of illiquid assets, for the \dMuN{} funds with at least 12 months of data.}\label{tab:funds}
+\begin{tabular}{lrrrrr}\toprule
+& 10th & 25th & median & 75th & 90th\\\midrule
+\tabinput{tables/funds}\bottomrule\end{tabular}\end{table}
+
+
+\paragraph{Sources of cash.} A fund is \emph{at the cap} in a quarter if its repurchases reach at least 95\% of the offer in force, taken from its latest repurchase notice (three offers for funds that repurchase monthly); funds that repurchase every six months or less often are not classified. This gives \dLim{} of \dQ{} fund-quarters, in \dLimF{} funds, with repurchases of \sbBn{} billion US dollars. We split each quarter's repurchases into four sources: subscriptions, the fall in cash and short-term investments, the rise in borrowing, and a remainder, which is the net cash from the portfolio (repayments, sales and income, less purchases and cash distributions). Table~\ref{tab:sources} shows the split.
+
+\begin{table}[t]\centering\small
+\caption{How repurchases were paid at the cap, \% of repurchases. The four sources are dollar-weighted and sum to 100 up to rounding; the last column is the median across fund-quarters.}\label{tab:sources}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrrrr}\toprule
+& quarters & funds & subscr. & buffer & debt & portfolio & subscr.\ (median)\\\midrule
+\tabinput{tables/sources}\bottomrule\end{tabular}\end{table}
+
+Subscriptions are the largest source; the buffer and borrowing add little. Two very large funds weigh heavily on the dollar figures, so the table also shows the sample without them. Where subscriptions cover less than half of repurchases, the portfolio pays \sbLowRest\%. The buffer supplies at most 5\% in every row: over the quarter, funds hold it rather than spend it.
+
+Quarter-end data hide short-term borrowing; cash flow statements in shareholder reports show it. We matched \sbSt{} statements of \sbStF{} funds, mostly at the cap and without overlapping periods, to N-PORT flows within 15\%. In \sbRev{} of them the fund both drew on and repaid debt within the period, using its credit line as a bridge. Fund lawyers describe credit lines as a tool for short-term needs around offers and note that they may count toward the 100 percent requirement (Chapman and Cutler, 2026).
+
+\paragraph{Funds keep buying.} Over these \sbSt{} periods the funds repurchased \sbRedBn{} billion, paid \sbDistBn{} billion in cash distributions, raised \sbSoldBn{} billion in subscriptions, sold or were repaid \sbSellBn{} billion of assets and bought \sbBuyBn{} billion. Subscriptions fell short of repurchases and distributions in \sbShort{} periods, and in \sbBuying{} of these the fund bought assets worth more than a fifth of its repurchases. The statements do not separate purchases that honour earlier commitments from purchases that replace liquid holdings. Still, the first thing a fund under pressure can do is to buy less, before it sells anything at a discount.
+
+
+\section{New money shrinks as repurchases grow}\label{sec:fade}
+Table~\ref{tab:position} follows subscriptions through unbroken spells of quarters at the cap. They fall from 6.0\% of net assets in the first quarter to \sbLong\% from the seventh on, while repurchases stay at the cap. Different columns contain different funds, so we also look within spells: of the \sbSp{} spells of at least four quarters, subscriptions were lower in the last quarter than in the first in \sbSpFell, and in \sbSpLow{} they ended below 1\%.
+
+\begin{table}[t]\centering\small
+\caption{Quarters at the cap by position in an unbroken spell, medians.}\label{tab:position}
+\begin{tabular}{lrrrrrrr}\toprule
+Quarter of the spell & 1 & 2 & 3 & 4 & 5 & 6 & 7+\\\midrule
+\tabinput{tables/position}\bottomrule\end{tabular}\end{table}
+
+Young funds grow fast and slow down later, which alone could produce this pattern. We therefore regress next-quarter subscriptions on an indicator for a quarter at the cap, with fund and calendar-quarter effects and current subscriptions as a control; subscriptions are winsorised at the 99th percentile. The specification and the result that would count against us were written down before the estimate. With \fpN{} fund-quarters in \fpF{} funds, subscriptions are lower by \fpB\% of net assets after a quarter at the cap (95\% interval \fpL{} to \fpH, errors clustered by fund, wild bootstrap $p\fpP$). Controlling for the fund's return or size, using logs, or keeping only funds seen both at and below the cap changes little; these checks were added later. The weakest is the subsample of \fpSlowF{} funds whose median subscriptions are at most 10\% of net assets per quarter: there the estimate is \fpSlow{} with an interval from $\fpSlowL$ to \fpSlowH, which includes zero.
+
+\paragraph{The cap or the requests?} Our first reading was that reaching the cap itself scares newcomers away. Two further tests, with rules again fixed in advance, went against it. First, when we add the share of the offer that was used, the cap indicator falls to \afCap\% (interval \afCapL{} to \afCapH) and only the used share matters: a used share higher by 10 points goes with next-quarter subscriptions lower by \afUse\% of net assets (\afUseL{} to \afUseH). Second, we line up \afEv{} funds around their first quarter at the cap after at least two quarters below it. Subscriptions were, if anything, already falling before the event: relative to the quarter just before it, they were \afPre{} percentage points of net assets higher one quarter earlier and \afPost{} points in the second quarter at or after it, and neither number is distinguishable from zero. Subscriptions and repurchases move in opposite directions continuously, as Fang, Goldstein and Zeng (2026) find for BDCs. We see no sign that the cap itself triggers the fall, but the interval is too wide to rule out a sizeable effect.
+
+This is an association: bad news about a fund can raise requests and stop subscriptions at the same time. For our question the timing matters more than the cause. The largest source of cash shrinks when more cash is needed.
+
+\section{How long without new money?}\label{sec:runway}
+We now set subscriptions to zero. Each fund starts from its latest N-PORT report since June 2026, fills its full offer at every date, buys nothing and distributes its income. Leverage cannot rise above the limit of 300\% asset coverage or, if it is already higher, above its starting level. We count the quarters until the fund must sell assets that have no market-based price: Level 3 assets and fund interests carried at NAV. Sources are added one at a time. No haircuts are needed, because the count stops where they would start to matter most. The sample is \rwN{} funds with \rwBn{} billion US dollars in net assets; three funds without a recent offer are left out. The rules were fixed in advance. Changes made after the first run and before any conclusion were two corrections to balance-sheet items, the removal of the three funds, and two added checks: faster repayments, and the sample without the Cliffwater funds.
+
+\begin{table}[t]\centering\small
+\caption{Quarters until assets without a market-based price must be sold, with no subscriptions and full offers. Horizon 40 quarters. Last four columns: number of funds and share of net assets below 4 and 8 quarters.}\label{tab:runway}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrrrr}\toprule
+&\multicolumn{3}{c}{quarters}&\multicolumn{2}{c}{funds}&\multicolumn{2}{c}{\% of net assets}\\\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Sources used & 25th & median & 75th & $<4$ & $<8$ & $<4$ & $<8$\\\midrule
+\tabinput{tables/runway}\bottomrule\end{tabular}\end{table}
+
+Cash alone lasts \rwCash{} quarters at the median (Table~\ref{tab:runway}). Assets with a market-based price change this: with them the median fund lasts \rwPr{} quarters, and at least a quarter of funds last beyond the horizon. But the tail is large: \rwFour{} funds with \rwFourNav\% of net assets last less than four quarters, or \rwFourNavNoC\% of net assets without the two Cliffwater funds. Borrowing to the legal limit lowers the count to \rwBo{}, at the price of leaving the remaining investors with a more leveraged and less liquid fund.
+
+This is a stress, not a forecast. Full offers for years on end are extreme. Contractual maturities understate cash from loans, which are often repaid early; the fifth line lets credit funds collect at least 3\% of assets per quarter, and \rwPre{} funds still fall below four quarters. In the other direction, Level 2 loans may not sell at their marks, and commitments to fund existing investments are ignored. Running out of priced assets is not default. It is the point from which payment depends on sales whose price nobody can look up.
+
+For comparison, median subscriptions in the latest quarter were \rwMedIn\% of net assets, and in \rwCover{} of the \rwN{} funds they covered a full offer on their own. Most buffers have not been tested, because new money has not stopped.
+
+\section{A model of runs with a cap}\label{sec:model}
+When does a buffer protect a fund against a run, and can subscriptions stand in for it? This section has no subscriptions; Section~\ref{sec:new} adds them.
+
+Time is continuous and measured in quarters. Values are relative to the investor's outside option.
+
+\paragraph{Fund.} Per share outstanding the fund holds cash $c$ and illiquid assets with reported value $a$. Marks overstate illiquid assets by a factor $1+\delta$ with $\delta\ge0$, and cash is reported at par. The exit price is reported NAV, $p=c+a$, and the liquid share is $\om=c/p$. Illiquid assets earn an excess return $\mu$. A fraction $m\ge0$ per quarter repays at par. Any further cash is raised by sales at a haircut $h\in(0,1)$, so raising one unit costs $1+\beta$ of true value with $\beta=h/(1-h)$. Define
+\[ \eta=(1+\beta)(1+\delta)-1,\qquad \nu=\mu+\beta m,\qquad m'=\frac{m}{1+\delta},\qquad \mh=\mu-\delta m' .\]
+$\eta$ is the loss to remaining holders per unit paid out of sales. We assume $\mh>0$.
+
+\paragraph{Repurchases.} The fund fills at most $\ka$ of its shares per quarter. The cap is constant, which is close to practice: after \noN{} offers in \noF{} funds in which requests exceeded the offer (the reports used in Section~\ref{sec:calm}), the next offer had the same size in \noSame{} cases, was larger in \noUp{} and smaller in \noDown. If requests exceed the cap, they are filled pro rata and the unfilled part can be withdrawn. When a fraction $q\in(0,1]$ of shares is in line, each share in line is filled with intensity $\ka/q\ge\ka$ per quarter. This is a rate, not a probability, and may exceed one. With no line, requests are filled at once. Under the rule, unfilled requests lapse and must be submitted again at the next offer; a place in the model's line stands for an investor who keeps resubmitting.
+
+\paragraph{Investors.} Each investor is hit by a liquidity shock at rate $\lambda<\ka$ and then requests until filled. A share $\phi$ is attentive: while unshocked, they choose at each date whether to request. An equilibrium is a request pattern that is a best response to the price and fill paths it creates. A \emph{run} is an equilibrium in which, at some date, a positive mass of unshocked investors is in line. The \emph{investor base} is $\phi\in(0,1]$. Investors observe the state of the fund and the line. As usual with a continuum of investors, idiosyncratic shocks average out, so aggregates are deterministic; a best response must be optimal at every date. Requests and withdrawals are flows, so the mass in line has no downward jumps.
+
+\paragraph{Buffer policy.} Let $\sigma\ge 0$ be the cash raised by sales per share. While the cap binds,
+\begin{equation}\label{eq:dyn}
+\dot a=(\ka+\mu-m)\,a-(1+\eta)\,\sigma,\qquad \dot c=-k\,a+\sigma,\qquad k=\ka-m',\qquad c\ge0.
+\end{equation}
+Cash paid to a leaver on account of the fund's cash does not change cash per share, which is why $c$ does not appear on the right. A \emph{policy} is any rule for $\sigma$, possibly history-dependent and including block sales. While requests exceed the cap the fund buys illiquid assets at most out of repayments, so $\sigma\ge0$, and $m$ is to be read as repayments net of such purchases. Two policies matter most. \emph{Cash first} sets $\sigma=0$ until $c=0$ and $\sigma=ka$ afterwards. The \emph{pro rata slice} sets $\sigma=ka$ throughout, so $c$ is constant. 
+
+\paragraph{Normal times.} The fund starts with liquid share $\om_0$. When there is no line, it keeps its current liquid share from changing, by sales if needed. We call this \emph{upkeep}. It does not refill a buffer that a run has spent. If fills run at rate $x$, \eqref{eq:dyn} holds with $x$ in place of $\ka$, and under upkeep at liquid share $\om$ the price grows at rate
+\begin{equation}\label{eq:upkeep}
+\frac{\nu-\eta x}{1+(1+\eta)\,\om/(1-\om)} .
+\end{equation}
+For $x\ge m'$ upkeep needs sales, never purchases: by \eqref{eq:dyn}, $\sigma\,(1+(1+\eta)\chi)=[\,x-m'+(x+\mu-m)\chi\,]\,a$ with $\chi=\om/(1-\om)$, and $m'+\mu-m=\mh>0$. We assume $m'\le\lambda<\nu/\eta$, so that with fills at the shock rate the price rises and staying is worthwhile. In our calibration $\lambda$ is about 3\% per quarter and $\nu/\eta$ is \floorA\% or \floorB\%. Upkeep is an assumption about policy. We return to it after Theorem~\ref{th:buffer}.
+
+\subsection{Cash and the floor}
+
+\begin{lemma}[Conservation]\label{le:cons}
+Let $Y=a+(1+\eta)c$. While the cap binds, $\dot Y=-s\,a$ under every policy, with
+\[ s=\eta\ka-\nu .\]
+\end{lemma}
+\begin{proof} From \eqref{eq:dyn}, $\dot Y=[\ka+\mu-m-(1+\eta)(\ka-m')]a$, and $(1+\eta)m'=(1+\beta)m$. Sales cancel. The same computation with fills at any rate $x$ gives $\dot Y=(\nu-\eta x)a$, and setting $c/a$ constant gives \eqref{eq:upkeep}.\end{proof}
+
+$Y$ values cash at what it costs to raise. Spending policy moves value between cash and assets but cannot change the rate at which a run drains $Y$, except through the size of $a$. The drain is positive exactly when the cap exceeds the floor
+\[ \ka_1=\nu/\eta=\frac{\mu+\beta m}{(1+\beta)(1+\delta)-1}, \]
+the floor of Sukhov (2026). \emph{A buffer does not move the floor.} Moreover $p\le Y$, so above the floor the exit price can never rise by more than a factor $1+\eta\om_0$ during a run, whatever the policy. With a 5\% buffer this is \ceilFive\% in our baseline.
+
+Consider now a fund in which everybody is in line. A share in line is filled at rate $\ka$, and its value is $W=\int_0^\infty \ka e^{-\ka t}p(t)\,dt$. Here $\ka$ is the fill intensity of a full line, $q=1$. It is not a discount rate: there is no discounting in the model.
+
+\subsection{The run-proof buffer}
+Under cash first, prices rise while cash lasts, $\dot p=\mh a>0$, and fall at rate $s$ after it runs out. Let $b=k+\mh$. Solving \eqref{eq:dyn}, a buffer $\om$ lasts
+\begin{equation}\label{eq:T}
+T(\om)=\frac1b\ln\!\Big(1+\frac{b}{k}\,\frac{\om}{1-\om}\Big)
+\end{equation}
+quarters with the cap binding. Let $\theta=m'-\mh$ and
+\begin{equation}\label{eq:Tstar}
+T^*=\frac1\theta\ln\!\Big(1+\frac{\theta\, s}{\mh(\ka+s)}\Big),\qquad
+\frac{\oms}{1-\oms}=\frac{k}{b}\big(e^{bT^*}-1\big),
+\end{equation}
+for $\ka>\ka_1$, with $T^*=s/(\mh(\ka+s))$ if $\theta=0$, and $T^*=\oms=0$ for $\ka\le\ka_1$. These expressions are valid for either sign of $\theta$. If $\theta<0$, then $|\theta|=\mh-m'\le\mh$, while $s<\ka+s$, so
+\begin{equation}\label{eq:sign}
+\mh+\frac{\theta s}{\ka+s}>0 ,
+\end{equation}
+and the argument of the logarithm is positive.
+
+Let $W$ be the value of staying in line until filled, and $J\ge W$ the value of an unfilled share under optimal continuation. With pro rata fills a request exchanges $J$ for $p$ on the filled part, so it is optimal only if $p\ge J$ (Sukhov, 2026, Lemma 1 in its continuous-time form).
+
+\begin{lemma}[A place in line]\label{le:line}
+Let $\ka>\ka_1$ and let the fund pay cash first. At any date at which a positive mass is in line and the liquid share exceeds $\oms$, $W>p$. If everybody is in line and stays there, $W\le p$ if and only if the liquid share is at most $\oms$.
+\end{lemma}
+\begin{proof}
+Set the date to $0$. While an investor is in line the cap binds, so the price follows the cash-first path from the current state, whatever others do: $\dot a=ba$ and $\dot p=\mh a$ until $T=T(\om)$, then $\dot p=\dot a=-sa$. Let $S(r)$ be the probability of still being in line after time $r$. Since $S(r)\le e^{-\ka r}$ and $p$ is bounded, integration by parts gives
+\[ W=p+\int_0^\infty\dot p\,S\,dr .\]
+\emph{Full line.} With $q=1$ throughout, $S=e^{-\ka r}$ and, using $b-\ka=-\theta$,
+\begin{equation}\label{eq:W}
+W-p=a(0)\Big[\mh\,\frac{1-e^{-\theta T}}{\theta}-\frac{s}{\ka+s}\,e^{-\theta T}\Big].
+\end{equation}
+The derivative of the bracket in $T$ is $e^{-\theta T}$ times the left side of \eqref{eq:sign}, so it is positive. The bracket vanishes at $T^*$. By \eqref{eq:T}, $T(\om)>T^*$ if and only if $\om>\oms$.
+
+\emph{Any line.} The fill intensity is $\ka/q\ge\ka$, so $R(r)=S(r)e^{\ka r}$ is non-increasing. Since $\dot p>0$ before $T$ and $\dot p<0$ after,
+\[ \int_0^\infty\!\dot p\,S\,dr=\int_0^\infty\!\dot p\,e^{-\ka r}R\,dr\;\ge\; R(T)\int_0^\infty\!\dot p\,e^{-\ka r}dr .\]
+For $\om>\oms$ the last integral is positive by the first part. If $R(T)>0$, we are done. If $R(T)=0$, the investor is filled before $T$, while the price is rising, and the left side is positive because $q>0$.
+\end{proof}
+
+\begin{theorem}[Run-proof buffer]\label{th:buffer}
+Let $\ka>\ka_1$ and let the fund pay cash first.
+\begin{enumerate}\itemsep0pt
+\item[(i)] In any equilibrium, at any date at which the liquid share exceeds $\oms$, the mass of unshocked investors in line is zero. This holds for every $\phi\in(0,1]$, with or without a backlog of shocked investors.
+\item[(ii)] If $\om_0>\oms$, the fund practises upkeep and there is no initial backlog, then no line ever forms and there is no run. If moreover $\phi<1$, unshocked investors do not request at all, up to a set of measure zero.
+\item[(iii)] If $\om_0\le\oms$, there is an investor base that can run the fund: with $\phi=1$, ``everybody always requests'' is an equilibrium.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{(i)} If a positive mass is in line and $\om>\oms$, Lemma~\ref{le:line} gives $J\ge W>p$, so requesting is not optimal for an unshocked investor.
+
+\emph{(ii) No line.} Suppose a line forms and let $t_0$ be the infimum of dates with a line. Before $t_0$ upkeep holds $\om=\om_0$. Upkeep and cash first change $a$ and $c$ at bounded rates, so $\om$ is continuous and exceeds $\oms$ on some interval $[t_0,t_0+\varepsilon)$. Shocks arrive at rate $\lambda<\ka$ and cannot form a line by themselves, so a line that forms from nothing contains a positive mass of unshocked investors. This contradicts (i).
+
+\emph{(ii) No trickle.} Without a line, unshocked investors could still leave in a flow small enough to be filled at once. Then $J\ge p$ always, and $J=p$ at almost all dates at which they leave. Waiting gives $\dot J=\lambda(J-p)$, which is zero at those dates, so $\dot p=0$ there. At all other dates the price rises. Hence the price never falls, and $J(t)\ge\mathbb E\,p(t+\text{shock time})>p(t)$ unless the price is constant from $t$ on. By \eqref{eq:upkeep} a constant price requires total fills at rate $\ka_1$. The inattentive fraction of shares then grows at rate $\ka_1-\lambda>0$ and reaches one in finite time if $\phi<1$, after which no strategic investor is left and the price rises. So $J>p$ at every date and nobody leaves.
+
+\emph{(iii)} If everybody always requests, $c$ falls and $a$ rises until cash is gone, so $\om(t)\le\oms$ at every date and $W(t)\le p(t)$ by Lemma~\ref{le:line}. Then $\dot W=-\ka(p-W)\le0$: a holder who steps out of the line for a while gives up fills at $p\ge W$ and returns to a claim that is worth no more. A single investor has no mass, so the deviation does not move the price. Requesting is a best response at every date.
+\end{proof}
+
+When $\phi=1$, part (ii) leaves one degenerate possibility: attentive investors leave forever at exactly the rate $\ka_1-\lambda$, at a constant price and without a line. It harms nobody and is not a run.
+
+The run-proof buffer is a coverage time, not a coverage ratio for one offer. The 100 percent rule covers one window; the run-proof buffer covers $T^*$ quarters in which every window is oversubscribed. Neither the shock rate $\lambda$ nor the attentive share $\phi$ enters $T^*$ or $\oms$.
+
+We use the calibration of Sukhov (2026): a haircut of $h=8\%$, repayments of $m=1.5\%$ per quarter, a shock that hits 3\% of investors per quarter, an excess return of $\mu=0.32\%$ or $0.40\%$ per quarter, and marks overstated by $\delta=3\%$. What a fund loses on a sale is the total discount to reported value,
+\begin{equation}\label{eq:disc} D=1-\frac{1-h}{1+\delta},\qquad \eta=\frac{D}{1-D}, \end{equation}
+so the two unobserved parameters enter the floor almost only through $D$. Our values give $D=\dcBase\%$. This is close to the secondary-market price of credit portfolios (Section~\ref{sec:exposed}) and to what it cost two lenders in 2026 to sell a large block of loans at once. It is not the price of a healthy loan sold in an orderly way. A fund that can sell at a discount below \cdBreakA\% ($\mu=0.32\%$) or \cdBreakB\% ($\mu=0.40\%$) has its cap below the floor and needs no buffer.
+
+At the baseline discount and a 5\% quarterly cap, the run-proof buffer is \omA\% of net assets at $\mu=0.32\%$ and \omB\% at $\mu=0.40\%$. A one-offer buffer lasts \Tfive{} quarters; the run-proof one has to last \TstarA. The number is sensitive: with $\mu=0.32\%$ the buffer is \dcBufLow\% at a discount of 8\% and \dcBufF\% at 15\%. The theorems matter for a fund only if its cap lies above its floor, and Section~\ref{sec:exposed} asks for which funds this is so.
+
+Cash first is a benchmark, not a description: funds at their cap mostly keep their liquid share (Appendix~\ref{sec:data}). No way of spending the same cash makes a place in a full line more valuable (Theorem~\ref{th:best} in Appendix~\ref{app:spend}). But cash first is not the cheapest way to deter a run. A fund that sells assets ahead of need as soon as a line forms pays leavers less, which can make staying worthwhile: in a numerical check of our baseline, a promise to raise the liquid share to \omA\% by fast sales deters a run from a starting buffer of \startA\%. The guarantees in this paper are for cash first. A buffer that the fund restores by selling assets during a run does not rule out a run by a fully attentive base (Corollary~\ref{co:rebuild}).
+
+\section{Why new money is not a guarantee}\label{sec:new}
+Let subscriptions arrive at reported NAV at rate $n_t\ge0$, as a share of shares outstanding. The fund's drain becomes $\ka-n_t$, while the line still clears at rate $\ka$. In \eqref{eq:dyn}, $\ka$ is replaced by $\ka-n_t$ and $k$ by $k-n_t$. If subscriptions exceed what the line takes net of repayments, $n_t>k$, cash builds up.
+
+\paragraph{Money that comes regardless.} Suppose first that subscriptions continue at a constant rate $n<\ka-m'$ whatever happens.
+\begin{proposition}[Inflows]\label{pr:inflow}
+Theorem~\ref{th:buffer} holds with $k_n=k-n$, $b_n=b-n$, $\theta_n=\theta+n$, $s_n=\eta(\ka-n)-\nu$, the buffer $\oms_n$ given by \eqref{eq:Tstar} with $k_n$, $b_n$ and
+\[ T^*_n=\frac1{\theta_n}\ln\Big(1+\frac{\theta_n s_n}{\mh(\ka+s_n)}\Big), \]and $T^*_n=\oms_n=0$ if $s_n\le0$. Newcomers join the investor base; in part (iii) they request like everybody else.
+\end{proposition}
+\begin{proof} In \eqref{eq:dyn}, replace $\ka$ by $\ka-n$; the weight $e^{-\ka t}$ in $W$ is unchanged. Equation \eqref{eq:W} follows with the new constants, since $b_n-\ka=-\theta_n$. The rest of the proof does not use the relation between the drain and the fill rate.\end{proof}
+
+\begin{corollary}[Critical subscriptions]\label{co:crit}
+No buffer is needed if and only if subscriptions continue at a rate of at least $\ka-\ka_1$. At exactly this rate the only run that remains without a buffer leaves the price constant and harms nobody.
+\end{corollary}
+\begin{proof}
+For $n<\ka-m'$, $T^*_n=0$ exactly when $s_n\le0$, that is, $n\ge\ka-\nu/\eta$. If $s_n<0$, the price rises even without cash and $W>p$; if $s_n=0$ and there is no cash, the price is constant and $W=p$. For $n\ge\ka-m'$ nothing is ever sold, so $\dot p>0$ throughout and $W>p$. The second case lies above the threshold, because $\nu-\eta m'=\mh>0$ gives $\ka_1>m'$.
+\end{proof}
+Reliable subscriptions thus act like a lower cap: they must fill the gap between the cap and the floor. In our calibration this takes \ncA\% of shares per quarter at $\mu=0.32\%$ and \ncB\% at $\mu=0.40\%$. Most funds receive more in normal times, and even the median late in a long spell at the cap, \sbLong\%, is slightly above it. On this count interval funds look safe.
+
+\paragraph{Money that can stay away.} The flaw is in the word ``regardless''. A newcomer pays the reported price $p$ and receives the same share that an existing investor holds. When everybody is in line and $W<p$, that share is worth less than it costs.
+
+\begin{theorem}[New money gives no guarantee]\label{th:new}
+Let $\ka>\ka_1$ and $\mh<\ka$, and let the fund pay cash first. Let $\oms$ be the run-proof buffer \eqref{eq:Tstar}, computed without subscriptions.
+\begin{enumerate}\itemsep0pt
+\item[(i)] Suppose the liquid share exceeds $\oms$ at some date. For every bounded path of subscriptions $n_t\ge0$ from then on, random or dependent on the line, the mass of unshocked investors in line at that date is zero in any equilibrium.
+\item[(ii)] Suppose $\om_0\le\oms$, and newcomers subscribe only if a share is worth more to them than its price. With $\phi=1$, ``everybody always requests and nobody subscribes'' is an equilibrium.
+\item[(iii)] If $\om_0>\oms$, the fund practises upkeep and there is no initial backlog, then for every such path of subscriptions no line forms and there is no run.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{(i)} Set the date to $0$ and fix a path of subscriptions. Let $y=c/a$, $y^*=\oms/(1-\oms)$, and let $v(y)=(W-p)/a$ be the value \eqref{eq:W} of a place in a full line without subscriptions. By the proof of Lemma~\ref{le:line}, $v$ is increasing, $v(y^*)=0$ and $v(0)=-s/(\ka+s)>-1$. Differentiating along the cash-first path without subscriptions gives $(k+by)\,v'=\mh-\theta v$ for $y>0$. Consider
+\[ G_t=\int_0^t e^{-\ka r}\dot p_r\,dr,\qquad M_t=G_t+e^{-\ka t}a_t\min\{v(y_t),0\} . \]
+We show that $M$ never falls as long as a line exists.
+
+If $y>y^*$, the fund has cash, so $\dot M=e^{-\ka t}\mh a>0$.
+
+If $0<y<y^*$, subscriptions change $\dot a/a$ by $-n$ and $\dot y$ by $n(1+y)$. The terms without $n$ cancel by the equation for $v$, which leaves $\dot M=e^{-\ka t}a\,n\,[(1+y)v'-v]\ge0$, because $v<0<v'$.
+
+If $y=0$ and $n<k$, assets are sold and $\dot p=\dot a=(\eta n-s)a$. Since $s(1+v(0))+\ka v(0)=0$, $\dot M=e^{-\ka t}a\,\eta n\,(1+v(0))\ge0$.
+
+If $y=0$ and $n>k$, cash builds up at once and the second case applies. If $n=k$, $\dot p=\dot a=\mh a$ and $\dot M=e^{-\ka t}a\,[\mh(1+v(0))-\ka v(0)]>0$.
+
+Since $y_0>y^*$, $M_0=0$ and $M$ rises strictly at first. Hence $G_t\ge M_t>0$ for every $t>0$ at which a line still exists. Now take any line, with $q_t\in(0,1]$. The probability of still being in line is $S_t=e^{-\ka t}R_t$ with $R_0=1$ and $R$ non-increasing, and $\dot p\le\mh p$ with $\mh<\ka$ makes boundary terms vanish. Integration by parts gives
+\[ W-p=\int_0^\infty\dot p\,e^{-\ka t}R_t\,dt=R_\infty G_\infty+\int_0^\infty G_t\,(-dR_t)>0 \]
+on every path, and so in expectation. Since $J\ge W>p$, requesting is not optimal for an unshocked investor.
+
+\emph{(ii)} Without subscriptions, Theorem~\ref{th:buffer}(iii) applies: requesting is a best response for every holder and $J=W\le p$ at every date. A newcomer would hold the same share, worth at most $p$, and pay $p$. Staying away is optimal, which confirms that there are no subscriptions.
+
+\emph{(iii)} As in Theorem~\ref{th:buffer}(ii), with part (i) in place of Theorem~\ref{th:buffer}(i). Upkeep holds $\om=\om_0$ until a line forms, whatever the subscriptions, and shocks alone cannot form a line.
+\end{proof}
+
+Part (i) says that subscriptions never hurt enough to require a larger buffer, which is not obvious, since newcomers dilute the asset that earns the excess return. Part (ii) says that they cannot be counted on to allow a smaller one. Part (iii) turns this into a statement about runs. Together: under cash first, the buffer that gives a guarantee is the one computed \emph{with new money at zero}, or with only the subscriptions that are certain to arrive. The fading of subscriptions in Section~\ref{sec:fade} is consistent with newcomers who watch the line but is not specific to it. It is gradual and shows no extra drop at the cap, so a gradual reaction to bad news fits as well.
+
+Between the two cases lies the part of subscriptions that does not react. Reinvested distributions, which N-PORT reports separately and which arrive by default, amount to \afRe\% of net assets per quarter at the cap at the median. In the model they are not new money, because income stays in the fund. Distributions paid out in cash, which the model leaves out, work the other way and raise the buffer needed. All subscriptions together have not dried up so far: in the weakest quarter of a long spell at the cap they were \afMin\% at the median, and below 1.2\% in \afMinLow{} of \sbSp{} spells. None of these spells shows what happens when everybody asks at once. Table~\ref{tab:inflow} shows how much depends on this part.
+
+\begin{table}[t]\centering\small
+\caption{Run-proof buffer (\% of NAV) at a 5\% quarterly cap when subscriptions continue regardless at the rate shown. Repayments are net of purchases. $\delta=3\%$, $h=8\%$.}\label{tab:inflow}
+\begin{tabular}{rrrrrrrrr}\toprule
+Net repayments,&\multicolumn{4}{c}{$\mu=0.32\%$, subscriptions, \%}&\multicolumn{4}{c}{$\mu=0.40\%$, subscriptions, \%}\\\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\% per quarter & 0 & 1 & 1.4 & 2 & 0 & 1 & 1.4 & 2\\\midrule
+\tabinput{tables/inflow_model}\bottomrule\end{tabular}\end{table}
+
+The first column is the guarantee, and it falls quickly with net repayments. A fund that stops buying when a line forms raises its net repayments without selling anything, and Section~\ref{sec:pay} shows that funds have room to do so. Along a row, a drop in reliable subscriptions from 1.4\% to zero takes the baseline fund from no buffer at all to \omA\% of net assets. The same fund can look safe or exposed depending on money it does not control.
+
+\section{Which funds are exposed?}\label{sec:exposed}
+By \eqref{eq:disc}, a fund's cap lies above its floor when the discount at which it can sell exceeds a critical value $D^*$, which solves $\ka\eta=\mu+\beta m$. We compute $D^*$ for each fund from its own cap, excess return and contractual repayments. A board can do the same and ask its own traders whether they could sell at that price.
+
+\paragraph{How good are the marks?} Part of the discount is hidden in the marks. N-PORT reports list every loan, so we can compare marks of the same loan at the same date by different managers. Comparing co-holders of a loan is an established method for BDCs: Nie (2026) uses it to show that funds with higher borrowing costs report lower values, and Jang and Kim (2025) compare reported values with third-party appraisals. We apply it to interval funds and use the fact that some co-holders report quotes. We match on CUSIP or on borrower and maturity, require similar coupons and leave out undrawn lines. In \mkPairs{} pairs (\mkLoans{} loans; \mkMgr{} managers report the Level 3 side) one manager reports a Level 3 value, based mainly on inputs that cannot be observed, and another a Level 2 value, based on observable inputs, usually quotes. The Level 3 value is higher by \mkMean\% on average (95\% interval \mkLo{} to \mkHi, bootstrap over managers; Table~\ref{tab:marks}). This is far below the 3\% in our calibration, but the error is not constant. For loans priced near par it is slightly negative; for loans below 90 it is \mkBad\% (\mkBadLo{} to \mkBadHi). Where both managers use Level 3, their marks differ by \mkGapGood\% near par and by \mkGapBad\% below 90. Marks are good while loans are good and become unreliable for loans in trouble.
+
+\begin{table}[t]\centering\footnotesize
+\caption{Marks of the same loan at the same date by different managers. Left: Level 3 value relative to a Level 2 value. Right: higher relative to lower of two Level 3 values. Mean and 95\% interval in \%; over 3\%: share of pairs, \%, in which the gap exceeds 3\%. Loans are grouped by the average of the two marks.}\label{tab:marks}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lrrrrrrr}\toprule
+&\multicolumn{4}{c}{Level 3 against Level 2}&\multicolumn{3}{c}{Level 3 against Level 3}\\\cmidrule(lr){2-5}\cmidrule(lr){6-8}
+& pairs & mean & interval & over 3\% & pairs & mean & over 3\%\\\midrule
+\tabinput{tables/marks}\bottomrule\end{tabular}\end{table}
+
+These are loans that several managers hold, and half of the comparison needs a quote. Loans that only one fund owns have no second opinion, so the numbers are more likely a lower bound. A small sample points the same way: \mkDefN{} corporate Level 3 loans that were later flagged as in default were carried at \mkDefA{} at the median a year before the flag, and at \mkDefB{} when it came.
+
+\paragraph{Break-even discounts.} We set the mark error to the measured \mkMean\% and compare each fund's $D^*$ with secondary-market prices for fund portfolios. In the first half of 2026 these were 89\% of NAV for credit, 91\% for buyout and for infrastructure, 68\% for real estate and 79\% for venture (Jefferies, 2026). They are averages for portfolios of fund interests, and the source warns against applying them to single holdings. In 26\% of the sales part of the payment was deferred, so the price for immediate cash, which is what a repurchase needs, is probably lower and exposure higher than we report. We use the prices only as an order of magnitude and apply the buyout price to all funds outside credit and real estate; funds with much venture capital are therefore more exposed than the table says. Filings have no field for strategy, so a fund counts as credit if at least half of its illiquid assets are debt, and otherwise by its name. Real estate funds that mostly lend count as credit. Four funds that call themselves real asset funds also own infrastructure, farmland or loans; we group them with infrastructure, at its higher price, which is the lenient choice for the property they hold.
+
+\begin{table}[t]\centering\footnotesize
+\caption{Largest discount to reported value, \%, at which a fund's cap stays below its floor. Exposed: the market discount exceeds $D^*$ over the whole 95\% interval of the fund's excess return. Safe: the reverse. Last column: share of net assets in funds whose point estimate of $D^*$ is below the market discount.}\label{tab:exposure}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lrrrrrrrrr}\toprule
+&&&\multicolumn{3}{c}{$D^*$}&\multicolumn{3}{c}{number of funds}&\\\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+& funds & market & 25th & median & 75th & exposed & unclear & safe & \% of assets\\\midrule
+\tabinput{tables/exposure}\bottomrule\end{tabular}\end{table}
+
+All \dcRE{} real estate funds are on the exposed side at the point estimate, \dcRESure{} of them over the whole interval (Table~\ref{tab:exposure}). Two things put them there: low recent returns and the deepest market discount. The first is enough for most of them: at a discount of only 5\%, \dcREfive{} are still on the exposed side. Whether they are \emph{clearly} exposed depends on the discount; at 10\% this holds for \dcREtenSure. Of \dcCr{} credit funds, \dcCrExp{} are on the exposed side, \dcCrSure{} of them clearly. For \dcUnclear{} of \dcN{} funds the return is measured too imprecisely to say. Weighted by assets the picture is calmer: \dcExpNav\% of net assets are on the exposed side and \dcSafeNav\% are clearly safe.
+
+\begin{table}[t]\centering\small
+\caption{Credit funds at other discounts. Exposed: number of \dcCr{} funds whose point estimate of $D^*$ is below the discount; next column: those among them with a positive excess return; clearly: below it over the whole interval of returns; then the share of net assets of credit funds. Last two columns: run-proof buffer of the baseline fund, \% of NAV. At 2\% the discount is smaller than the mark error assumed in the baseline.}\label{tab:credit}
+\begin{tabular}{rrrrrrr}\toprule
+&\multicolumn{3}{c}{exposed funds}&&\multicolumn{2}{c}{baseline buffer, \%}\\\cmidrule(lr){2-4}\cmidrule(lr){6-7}
+Discount, \% & all & positive return & clearly & \% of assets & $\mu=0.32\%$ & $\mu=0.40\%$\\\midrule
+\tabinput{tables/credit_discount}\bottomrule\end{tabular}\end{table}
+
+\paragraph{What it costs to sell loans.} The market discount for credit is a price for stakes in funds, not for loans. Sales of loans are rarely disclosed, but in 2026 three managers of BDCs published prices for large blocks. Blue Owl sold 1.4 billion US dollars of loans that it had selected, at \lsOwl\% of par, which it reports as their fair value. New Mountain Finance agreed to sell 477 million of assets and sold about 470 million at \lsNew\% of fair value. BlackRock TCP Capital sold 95\% of a vehicle holding investments of 523 million, mostly loans and about 48\% of its debt portfolio, at a base price of \lsTcp\% of fair value at the end of 2025; the vehicle also carries debt, so the sale brought about 152 million in cash. The full cost of the two discounted sales was higher than the price. By the companies' own figures they lowered net assets by \lsNewAll\% and \lsTcpAll\% of the value of the loans, with expenses, price adjustments and, for BlackRock TCP, changes in value since the end of 2025 that the releases do not itemise. Both sellers are listed and owe no repurchases, so no line of investors forced them to sell. Loans that a manager can pick sell near their marks; in these two cases a large slice of a portfolio cost about 5 to 11\%.
+
+A fund that has to sell in a crisis may lose more. Elkamhi and Nozawa (2022) study syndicated loans, which trade more easily, after a downgrade to CCC or below, when constrained holders tend to sell at once. The abnormal price fall in the week of the downgrade, part of which may be news, was 1.3\% on average in 2010--2019, 4.4\% in 2020 and 17.3\% in 2008--2009. We know of no measured discount for an interval fund in a run.
+
+\paragraph{Credit depends on who has to sell.} Table~\ref{tab:credit} repeats the count for credit funds at other discounts. In \cdNeg{} of them the excess return is not positive, so they are on the exposed side at any discount. Beyond these, \cdTwoOwn{} funds are exposed at 2\%, \cdFiveOwn{} at 5\%, \cdElevenOwn{} at 11\% and \cdTwentyOwn{} at 20\%. In dollars the step comes late: the exposed share of net assets rises from \cdNavFifteen\% at 15\% to \cdNavTwenty\% at 20\%, mostly because the largest fund, with \cdBigShare\% of the total, has a $D^*$ of \cdBigD\%. If loans can be sold near their marks, few credit funds are exposed to a run as such. At the cost of the two block sales the number is moderate; at a discount like that of 2008--2009 for downgraded loans it is large. Real estate needs the same care: most of its funds are exposed even at 5\%, but in \dcNegRE{} of \dcRE{} the measured excess return is not positive.
+
+\paragraph{What this does not show.} In \dcNeg{} funds, \dcNegRE{} of them in real estate, the measured excess return is not positive. Investors there have a reason to leave that has nothing to do with others, and the run model does not apply. The model also needs the floor to lie above the shock rate. At the market discount this fails for \fbRE{} of the \fbREN{} real estate funds with a positive excess return on the exposed side and for \fbCr{} of \fbCrN{} such credit funds: there, ordinary exits paid from sales would already lower the price, so the exposure is not to a run alone. Returns cover about three years, which were poor ones for property. We also asked, with the rule fixed in advance, whether exposed funds reach their caps more often. We find no reliable difference: \dcBehE\% of their quarters are at the cap against \dcBehO\% for the others ($p=\dcBehP$), and within credit the order is reversed (\dcBehCE\% against \dcBehCO\%). An earlier version of the grouping and returns gave 32\% against 25\%. Real estate funds are at the cap in \dcREcap\% of quarters, but this split was not planned. Exposure in our sense says that a run could sustain itself, not that requests will come.
+
+\section{Does cash calm a line?}\label{sec:calm}
+Fund reports (Forms N-CSR and N-CSRS) often state how many shares were requested. From the reports of 29 funds that reached their cap, the language model named in the declarations transcribed \rqRows{} offers. A program then checked each of the \rqNum{} numbers against the text of its report, offer sizes against the repurchase notices and, where possible, purchases against N-PORT redemptions (\rqCmp{} offers, of which \rqDiff{} differ by more than a quarter). In \rqOver{} offers with a recent N-PORT report, requests exceeded the offer; for \rqPairs{} of them, in \rqFunds{} funds, the next offer is known as well. At the median, requests were \rqMed{} times the offer, and the next requests were \rqNext{} times as large. The rules of the comparison, and what would count against us, were again written down first. We regress the log change in requests from one offer to the next on the liquid share in the last N-PORT report before the deadline and on log requests, with errors clustered by fund; requests below 0.2 times the offer are set to 0.2 before taking logs. The grouping in Table~\ref{tab:requests} and the comparison of mild waves were added after the first result was seen.
+
+\begin{table}[t]\centering\small
+\caption{Oversubscribed offers by the liquid share before the deadline. Change: requests at the next offer relative to this one, both as multiples of the offer.}\label{tab:requests}
+\begin{tabular}{lrrrr}\toprule
+Liquid share, \% of NAV & offers & funds & median change & next offer not oversubscribed\\\midrule
+\tabinput{tables/requests}\bottomrule\end{tabular}\end{table}
+
+The finding we had listed as evidence against us occurred in the full sample: the coefficient is $\rqA$ (95\% interval $\rqAl$ to $\rqAh$), so a liquid share higher by 10 points goes with requests about a fifth lower at the next offer. Table~\ref{tab:requests} shows where this comes from. It rests on the \rqHigh{} offers with a liquid share of at least 20\%, in five funds; in \rqHighEnd{} of them the line was gone at the next offer. For the other \rqBn{} offers the coefficient is $\rqB$, with an interval from $\rqBl$ to $\rqBh$. That is indistinguishable from zero and excludes the effect we had set in advance as large, a halving of requests for every 10 points ($-6.9$). Of \rqW{} waves that can be followed for a year or until they ended, \rqWa{} of \rqWan{} ended in the half with more cash and \rqWb{} of \rqWbn{} in the half with less.
+
+The pattern fits the model, in which a buffer of ordinary size does nothing and a large one can protect, but it does not establish it. The \rqHigh{} cases are few, and \rqMhn{} of them were mild waves, with requests of at most 1.6 times the offer; \rqMl{} of \rqMln{} equally mild waves ended at once with less cash too. Two of the five funds had made an unusually large offer of 25\% within the preceding half-year, and in one of them the high liquid share was simply cash raised a week before a 25\% offer was paid. Funds choose their buffers, so this is an association, not an effect. Prorated investors may ask for more than they want, a risk the SEC (2026) also names, and offers repurchased exactly at the limit without a stated number of requests had to be left out.
+
+
+\section{What boards and regulators can take from this}
+\begin{enumerate}\itemsep1pt
+\item \textbf{Report the time, not only the ratio.} A fund can state how many quarters it can pay full offers with subscriptions at zero, and from which assets. The inputs are in filings that funds already make. The Federal Reserve (2026) already reports such a time for the largest perpetual BDCs: cash and bank credit cover at least three quarters of net redemptions at 5\% of NAV.
+\item \textbf{Do not count new money in a stress.} The release that explains the proposed standard names investor inflows among the sources of liquidity, and in ordinary times they are one. A plan that needs them during a line relies on a source that shrinks as requests grow. For a fund whose cap lies above its floor, such a plan cannot rule out a run in equilibrium.
+\item \textbf{Decide in advance when to stop buying.} This is the cheapest lever. Funds at their cap often keep buying, although part of this may be commitments.
+\item \textbf{State the break-even discount.} Each fund can compute the discount to its marks above which its cap is too high for its returns. If its own traders expect to sell below that price, either the cap must come down or the buffer must last $T^*$ quarters, which at such discounts is large. Rule 23c-3 sets a minimum of 5\% per offer, so a lower cap means offers every six or twelve months, a change of a fundamental policy that needs a shareholder vote, or a change of the rule. This concerns real estate funds first.
+\item \textbf{Do not read a one-offer buffer as protection against a run.} It covers the settlement of one offer. Dropping the 100 percent rule therefore costs little on this margin, but the question the rule was meant to answer remains open.
+\end{enumerate}
+Paying leavers with subscriptions is not by itself a sign of trouble: there are real assets behind the shares. The question is whether they can be turned into cash at the speed that the cap allows.
+
+\section{Limitations}
+\textbf{Data.} Reports show quarter-ends and do not identify buyers or sellers. Subscriptions in N-PORT may include exchanges between share classes. The portfolio's share of funding is a remainder. A quarter at the cap means that repurchases reached 95\% of the offer, which does not prove that requests exceeded it. The sample period has no general crisis, and funds that left the interval structure drop out.
+
+\textbf{Runway.} The caveats of Section~\ref{sec:runway} apply; fund-level numbers in the replication files are stress results, not ratings.
+
+\textbf{Exposure.} Level 2 values are often quotes from pricing services, not trades. Excess returns are measured over Treasury bills and include a risk premium, which makes funds look safer than they are. Marks are smoothed, so the standard errors of returns are probably too small, and even the groups called exposed and safe over the whole interval are less certain than they look. Contractual repayments are set to zero for funds whose debt holdings are at most half of net assets, which makes these funds look more exposed.
+
+\textbf{Theory.} The haircut and the mark error are exogenous and constant, while Table~\ref{tab:marks} suggests that the mark error rises as loans deteriorate. A haircut that grows with the speed of sales changes nothing in Theorem~\ref{th:buffer} if it is evaluated at the speed that the cap implies, but it would affect Appendix~\ref{app:spend}. Theorem~\ref{th:buffer}(iii) and Theorem~\ref{th:new}(ii) establish a run for a fully attentive base; for other bases Sukhov (2026) computes the thresholds numerically, without subscriptions. The guarantees are for cash first, and selling ahead of need can lower the buffer that deters a run. The model has no cash distributions; paying them during a line would shorten the life of a buffer and raise $\oms$. Credit lines are not modelled.
+
+\textbf{Industry work.} A note by PitchBook (January 2026), as summarised by HMC Capital (2026), lists cash, liquid assets, credit lines and portfolio cash flows as sources of repurchases; it does not list new subscriptions (reinvested dividends appear under portfolio cash flows) and has no argument about runs.
+
+\section*{Verification}
+\emph{Numerical checks.} Theorem~\ref{th:new}(i) was attacked with \ncPaths{} random paths of subscriptions in \ncFunds{} random funds that start slightly above $\oms$: random steps, subscriptions that depend on the state, and sudden stops. No path made a place in line worth less than the price. The closed form with constant subscriptions matches direct integration of the balance sheet. The other results are checked in four ways: (i) raw integration of the fund's balance sheet, without the per-share algebra, matches \eqref{eq:W}; (ii) random policies with voluntary sales never beat cash first; (iii) identity \eqref{eq:idle} holds for random sale policies; (iv) a discrete solver with separate code converges to \eqref{eq:Tstar} and, on the cases tested, finds no runs just above the discrete run-proof buffer, where the search covers runs with a single request interval.
+
+\emph{Symbolic and formal checks.} Every identity in the proof of Theorem~\ref{th:new}(i) was confirmed by a computer algebra system. The inequality $W>p$ on which part (i) rests is proved formally in the proof assistant Lean~4 with its library Mathlib (file \texttt{lean/Newcomers.lean}), for any line that drains without jumps and any path of subscription rates whose effect on the fund has right derivatives, jumps in the rate included. Lean also confirms that its hypothesis is the condition $\om>\oms$ of \eqref{eq:Tstar}, and that for a fund meeting the standing assumptions a path, a line and a buffer meeting the hypotheses exist. The minimality of $\oms$, lump-sum subscriptions, parts (ii) and (iii), the step from $W>p$ to the behaviour of investors and the other theorems rest on the proofs in the text.
+
+\section*{Declarations}
+\textbf{Use of AI tools.} The author used Claude (Opus 5.5 and Sonnet 5.5, Anthropic) extensively in this work, including for proofs, data processing, code and drafting. The author directed the research and takes full responsibility for the paper. \textbf{Funding.} None. \textbf{Competing interests.} None.
+
+\begin{thebibliography}{99}\small\itemsep1pt
+\bibitem{} BlackRock TCP Capital Corp. (2026). Second quarter 2026 financial results and $\mathdollar$523 million portfolio sale. Press release, August 6, 2026.
+\bibitem{} Blue Owl (2026). Certain Blue Owl BDCs to sell $\mathdollar$1.4 billion of assets to institutional investors. Press release, February 18, 2026.
+\bibitem{} Chapman and Cutler LLP (2026). Interval and tender offer closed-end funds: investment company alternatives to traditional funds. 2026 update.
+\bibitem{} Chernenko, S., Scharfstein, D. (2025). Private credit and financial stability. Working paper, draft of November 4, 2025. A draft of July 10, 2026 is titled ``Stress testing private credit''; we describe the earlier draft.
+\bibitem{} Couts, S. J. (2025). Liquidity transformation risks and stabilization tools: evidence from open-end private equity real estate funds. Real Estate Economics 53(5), 1009--1044. We describe the model as it stands in the working paper version of November 2022, SSRN 3445622.
+\bibitem{} Elkamhi, R., Nozawa, Y. (2022). Fire-sale risk in the leveraged loan market. Journal of Financial Economics 146(3), 1120--1147. Figures are from the version of February 28, 2022.
+\bibitem{} Ewens, M., Faber, J. (2026). Liquid claims on illiquid assets: the economics of retail access to private markets. SocArXiv 5897u.
+\bibitem{} Fang, C., Goldstein, I., Zeng, Y. (2026). The fragility of semi-liquid private credit funds. NBER Working Paper 35385; version of September 24, 2026.
+\bibitem{} Federal Reserve (2026). Financial Stability Report, May 2026. Board of Governors of the Federal Reserve System.
+\bibitem{} Giuzio, M., Grill, M., Kryczka, D., Weistroffer, C. (2021). A theoretical model analysing investment funds' liquidity management and policy measures. ECB Macroprudential Bulletin 12.
+\bibitem{} HMC Capital (2026). Liquidity in evergreen funds. Research note, April 2026.
+\bibitem{} Huang, X., Keister, T. (2025). Can redemption fees prevent runs on funds? Federal Reserve Bank of New York Staff Reports 1160.
+\bibitem{} ICI (2026). The closed-end fund market, 2025. ICI Research Perspective 32(3), April 2026.
+\bibitem{} Jang, Y. S., Kim, G. (2025). Valuation discipline in private credit. Presentation slides, June 3, 2025.
+\bibitem{} Jefferies (2026). Global secondary market review, July 2026.
+\bibitem{} Matvos, G., Piskorski, T., Seru, A., Zhao, C. (2026). Wealth transfers and runs on unsophisticated investors in semi-liquid private credit. SSRN 7549758.
+\bibitem{} Morris, S., Shim, I., Shin, H. S. (2017). Redemption risk and cash hoarding by asset managers. Journal of Monetary Economics 89, 71--87.
+\bibitem{} New Mountain Finance Corporation (2026). Financial results for the quarter ended March 31, 2026, and for the quarter ended December 31, 2025. Press releases, Form 8-K.
+\bibitem{} Nie, H. (2026). Funding frictions and the valuation of private credit. Working paper, UCLA Anderson, version of August 2026.
+\bibitem{} Pegoraro, S., Shive, S., Zambrana, R. (2026). Democratizing illiquid assets: liquidity transformation and performance in interval funds. Working paper, University of Notre Dame, version of February 18, 2026.
+\bibitem{} SEC (2026). Interval fund modernization; expansion of multiple share class to registered closed-end management investment companies and business development companies. Proposed rule, September 30, 2026. Release Nos.\ 33-11444 and IC-36351, File No.\ S7-2026-34, 91 FR 63388 (October 5, 2026).
+\bibitem{} Sukhov, S. (2026). Speed limits for liquidity: queues, gates, and runs in semi-liquid funds. SSRN 7518480.
+\bibitem{} Woo, J. (2026). Do redemption gates discipline or destabilize? Evidence from the 2026 run on semi-liquid private credit funds. Preprint, Research Square, doi:10.21203/rs.3.rs-10704359/v1.
+\bibitem{} Zeng, Y. (2017). A dynamic theory of mutual fund runs and liquidity management. ESRB Working Paper 42.
+\end{thebibliography}
+\appendix
+\section{Spending the buffer}\label{app:spend}
+This appendix has no subscriptions.
+
+\paragraph{The role of upkeep.} Neither the shock rate nor the investor base enters $\oms$, but the shock rate does matter for \emph{keeping} the buffer. Part (i) of Theorem~\ref{th:buffer} depends only on the current liquid share. Part (ii) also needs the share to stay above $\oms$ until a line forms. Upkeep does this, and the price still rises, as long as $\lambda<\ka_1$. If the fund instead meets ordinary exits from cash and does not refill, its liquid share drifts from $\om_0$ down to $\oms$ after
+\begin{equation}\label{eq:drift}
+\frac1{b_\lambda}\ln\frac{k_\lambda+b_\lambda\,\om_0/(1-\om_0)}{k_\lambda+b_\lambda\,\oms/(1-\oms)}\ \text{ quarters},\qquad k_\lambda=\lambda-m',\quad b_\lambda=k_\lambda+\mh ,
+\end{equation}
+and the protection ends there. In the baseline a buffer of 40\% lasts \driftForty{} quarters in this sense. Upkeep in normal times should not be confused with rebuilding during a run, which Corollary~\ref{co:rebuild} shows to be useless.
+
+\begin{corollary}[Rule of thumb]\label{co:thumb}
+For every $\ka>\ka_1$, $\displaystyle T^*\le \frac{\eta}{\mh}\Big(1-\frac{\ka_1}{\ka}\Big)$.
+\end{corollary}
+\begin{proof} The right side is $s/(\mh\ka)$, because $s=\eta(\ka-\ka_1)$. Let $r=s/(\mh(\ka+s))$. If $\theta\ge0$, then $T^*=\ln(1+\theta r)/\theta\le r\le s/(\mh\ka)$. If $\theta<0$, let $y=|\theta|r$. Since $|\theta|\le\mh$, $y\le s/(\ka+s)<1$, and
+\[ T^*=\frac{-\ln(1-y)}{|\theta|}\le\frac{r}{1-y}\le r\,\frac{\ka+s}{\ka}=\frac{s}{\mh\ka}. \qedhere\]
+\end{proof}
+
+Sufficient coverage is thus bounded by the leakage per unit sold, divided by the excess return, times the fraction by which the cap exceeds the floor. In the baseline the bound is \thumbA{} quarters against an exact $T^*$ of \TstarA.
+
+\subsection{Cash first in a full line}
+\begin{theorem}[Idle cash]\label{th:idle}
+Let $\ka\ge\ka_1$ and let everybody be in line. Under every policy,
+\begin{equation}\label{eq:idle}
+W=\frac{\ka}{\ka+s}\Big[\,Y(0)-\nu\int_0^\infty e^{-\ka t}c(t)\,dt\Big].
+\end{equation}
+\end{theorem}
+\begin{proof} Let $\tilde x=\int_0^\infty e^{-\ka t}x(t)dt$. Since $a=Y-(1+\eta)c$, Lemma~\ref{le:cons} and integration by parts give $\ka\tilde Y=Y(0)-s\tilde Y+s(1+\eta)\tilde c$; the boundary term vanishes because $0\le Y\le Y(0)$. With $p=Y-\eta c$,
+\[ W=\ka(\tilde Y-\eta\tilde c)=\frac{\ka}{\ka+s}\big[Y(0)+(s(1+\eta)-\eta(\ka+s))\tilde c\,\big], \]
+and $s(1+\eta)-\eta(\ka+s)=s-\eta\ka=-\nu$.\end{proof}
+
+Given the starting position, policy affects an investor in line only through the discounted amount of cash the fund still holds. Cash held back during a run earns no excess return and postpones the use of par repayments, and $\nu$ prices both.
+
+\begin{theorem}[Cash first is best in a full line]\label{th:best}
+Let $\ka\ge\ka_1$ and let everybody be in line. For every policy, $W$ is at most its value under cash first from the same starting position.
+\end{theorem}
+\begin{proof}
+Let $U(a,c)$ be the cash-first value. Along cash first, $\frac{d}{dt}U=\ka(U-p)$. For another policy, let $\sigma_0$ be the cash-first sale rate at the same state ($0$ if $c>0$ and $ka$ if $c=0$). The constraint $c\ge0$ implies $\sigma\ge\sigma_0$, and
+\[ \tfrac{d}{dt}\big(e^{-\ka t}U\big)+\ka e^{-\ka t}p=e^{-\ka t}(\sigma-\sigma_0)\big[U_c-(1+\eta)U_a\big]. \]
+The direction $(-(1+\eta),1)$ leaves $Y$ unchanged. By \eqref{eq:idle} the bracket is therefore $-\nu\ka/(\ka+s)$ times the derivative of discounted cash along that direction. Under cash first, $c(t)=c(0)-ka(0)(e^{bt}-1)/b$ until it reaches zero. A higher $c(0)$ and a lower $a(0)$ raise this path at every date. The bracket is negative. Integrating over time gives $\int_0^\infty\ka e^{-\ka t}p\,dt\le U(a(0),c(0))$. A block sale moves the state in the same direction and lowers $U$ too. The boundary term vanishes because $0\le U\le Y\le Y(0)$. At $c=0$ the derivatives are taken from the side $c>0$, the only side a policy can move to.
+\end{proof}
+
+\begin{corollary}[Limits of policy]\label{co:limits}
+Suppose $\om_0\le\oms$. Under any policy that keeps the liquid share at or below $\oms$ while everybody requests, the fund with $\phi=1$ has a run equilibrium.
+\end{corollary}
+\begin{proof} By Lemma~\ref{le:line} and Theorem~\ref{th:best}, $W(t)\le U\le p(t)$ at every date, and the argument of Theorem~\ref{th:buffer}(iii) applies.\end{proof}
+
+The theorem compares values when everybody stays in line. A promise to sell assets ahead of need, which would lift the liquid share above $\oms$ as soon as a line forms, can deter a run with a smaller buffer in some funds and cause one in others; Section~\ref{sec:model} gives the baseline number. We leave the general case to separate work.
+
+\begin{corollary}[Rebuilding]\label{co:rebuild}
+Let $\ka>\ka_1$. If the fund sells assets to keep its liquid share constant at $\om_0<1$ while the cap binds, the price falls at the constant rate
+\[ \frac{s}{1+(1+\eta)\,\om_0/(1-\om_0)}>0, \]
+and the fund with $\phi=1$ has a run equilibrium for every $\om_0<1$.
+\end{corollary}
+\begin{proof} With $c=\chi a$ and $\chi=\om_0/(1-\om_0)$, $Y=(1+(1+\eta)\chi)a$. Lemma~\ref{le:cons} gives $\dot a/a=-s/(1+(1+\eta)\chi)$, and $p$ is proportional to $a$. Prices fall forever, so $W<p$ at every date, and the argument of Theorem~\ref{th:buffer}(iii) applies.\end{proof}
+
+\section{Numbers}\label{sec:num}\label{app:num}
+We use the calibration of Sukhov (2026): $h=8\%$ and $m=1.5\%$ per quarter, a shock that hits 3\% of investors per quarter ($\lambda=-\ln0.97$), $\mu=0.32\%$ or $0.40\%$ per quarter, and marks overstated by $\delta=3\%$ unless stated. These values are illustrative. Section~\ref{sec:exposed} compares them with fund data and market prices.
+
+\begin{table}[t]\centering\small
+\caption{Survival time $T^*$ (quarters) and run-proof buffer $\oms$ (\% of NAV), closed form.}\label{tab:buffer}
+\begin{tabular}{rrrrrrrrr}\toprule
+&&&\multicolumn{2}{c}{5\% per quarter}&\multicolumn{2}{c}{2\% per month}&\multicolumn{2}{c}{5\% per month}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+$\mu$, \% & $\delta$, \% & floor $\ka_1$, \% & $T^*$ & $\oms$ & $T^*$ & $\oms$ & $T^*$ & $\oms$\\\midrule
+\tabinput{tables/buffer}\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{figures/paths_frontier.pdf}
+\caption{Left: exit price when requests exceed a 5\% quarterly cap forever and cash is paid first, $\mu=0.32\%$, $\delta=3\%$. Right: run-proof buffer against the cap, $\mu=0.32\%$. Each curve starts at the floor $\ka_1$.}\label{fig:paths}\end{figure}
+
+\paragraph{How much is enough.} Table~\ref{tab:buffer} and Figure~\ref{fig:paths} give the answer. At a 5\% quarterly cap with $\mu=0.32\%$, the fund must survive \TstarA{} quarters, which takes \omA\% of NAV; with $\mu=0.40\%$ it takes \omB\%. A buffer equal to one 5\% offer lasts \Tfive{} quarters. Three comparisons follow.
+
+\emph{Marks beat cash.} Cutting the overstatement of marks from 3\% to 1\% lowers $\oms$ from \omA\% to \omHonest\%. With accurate marks no buffer is needed at this cap.
+
+\emph{The cap beats cash.} Lowering the cap from 5\% to $\ka_1=\floorA\%$ per quarter makes the buffer unnecessary. Under the current rule this is possible only with less frequent offers, because each offer must be at least 5\%. The frontier in Figure~\ref{fig:paths} is steep near the floor.
+
+\emph{Monthly offers of 5\% are a different product.} They allow about 15\% per quarter. The run-proof buffer is \monthFive\% of NAV, so the fund would have to be nearly all cash. At 2\% per month, a size the SEC has permitted by exemptive order, it is \monthTwo\%.
+
+\paragraph{Discrete windows.} Real funds price once per window, and all fills in a window get the same price. Table~\ref{tab:disc} computes the run-proof buffer for $\phi=1$ in a discrete model with separate code. It converges to the closed form as windows shrink; quarterly pricing adds roughly 1 to 5 percentage points in the cases shown.
+
+\begin{table}[t]\centering\small
+\caption{Run-proof buffer (\% of NAV) in discrete windows against the closed form, $\delta=3\%$.}\label{tab:disc}
+\begin{tabular}{rrrrrr}\toprule
+$\mu$, \% & cap, \% per quarter & quarterly & monthly & weekly & closed form\\\midrule
+\tabinput{tables/discrete}\bottomrule\end{tabular}\end{table}
+
+\section{How funds use their buffers}\label{sec:data}
+\paragraph{How funds spend cash at the cap.} Of the \dLim{} quarters at the cap, \dOut{} in \dOutF{} funds had a net outflow. Cash first predicts that liquid assets fall one for one with the net outflow until they are gone. A pro rata slice, or a buffer that is restored by the end of the quarter, predicts a slope near the liquid share, here about 0.04. The estimated slope is \dSl{} (standard error \dSlSe{}, clustered by fund). A check added after we saw this result allows for buffers that are too small to cover the outflow and drops four extreme quarters; it gives \dCf{} (\dCfSe{}). Both are far below one. The average hides large differences: where cash could have covered the outflow, the fall in liquid assets equals \dShare\% of it at the median, with quartiles of $\dShareA$\% and \dShareB\%.
+
+Long spells are more telling. There are \dSp{} spells of at least four consecutive quarters at the cap, \dSpEight{} of which last eight quarters or more. In \dSpO{} spells the cumulative net outflow exceeded the starting buffer, with medians of \dSpNet\% and \dSpStart\% of NAV; cash first would have left these funds without cash. At the end they held \dSpEnd\% at the median. They paid leavers from sales, repayments and other sources and kept their liquid share. If such a fund's cap lies above its floor and it restores its buffer by selling at the run discount, Corollary~\ref{co:rebuild} shows that the buffer does not rule out a run, even though it may be exactly what the current rule asks for.
+
+\end{document}

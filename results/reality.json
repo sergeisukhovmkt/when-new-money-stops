@@ -1,0 +1,474 @@
+{
+ "all": {
+  "n": 1220,
+  "funds": 160,
+  "repurchases_bn": 47.47,
+  "median": {
+   "red": 0.032,
+   "S": 2.21,
+   "dB": 0.0,
+   "use": -0.023,
+   "rest": -1.327,
+   "debt0": 0.0,
+   "w0": 0.053
+  },
+  "dollar_weighted": {
+   "S": 1.919,
+   "dB": 0.225,
+   "use": -0.009,
+   "rest": -1.135
+  },
+  "inflow_covers_all": 0.655,
+  "inflow_over_20": 0.888,
+  "has_debt": 0.443,
+  "debt_rose_over_20": 0.243,
+  "debt_fell_over_20": 0.145,
+  "cash_over_20": 0.365,
+  "portfolio_over_20": 0.285
+ },
+ "other": {
+  "n": 854,
+  "funds": 149,
+  "repurchases_bn": 18.39,
+  "median": {
+   "red": 0.02,
+   "S": 4.517,
+   "dB": 0.0,
+   "use": -0.121,
+   "rest": -3.584,
+   "debt0": 0.0,
+   "w0": 0.058
+  },
+  "dollar_weighted": {
+   "S": 3.641,
+   "dB": 0.496,
+   "use": -0.061,
+   "rest": -3.076
+  },
+  "inflow_covers_all": 0.799,
+  "inflow_over_20": 0.925,
+  "has_debt": 0.385,
+  "debt_rose_over_20": 0.228,
+  "debt_fell_over_20": 0.135,
+  "cash_over_20": 0.372,
+  "portfolio_over_20": 0.206
+ },
+ "limit": {
+  "n": 366,
+  "funds": 84,
+  "repurchases_bn": 29.09,
+  "median": {
+   "red": 0.053,
+   "S": 0.55,
+   "dB": 0.0,
+   "use": 0.022,
+   "rest": 0.1,
+   "debt0": 0.038,
+   "w0": 0.047
+  },
+  "dollar_weighted": {
+   "S": 0.832,
+   "dB": 0.053,
+   "use": 0.023,
+   "rest": 0.092
+  },
+  "inflow_covers_all": 0.32,
+  "inflow_over_20": 0.801,
+  "has_debt": 0.577,
+  "debt_rose_over_20": 0.276,
+  "debt_fell_over_20": 0.169,
+  "cash_over_20": 0.347,
+  "portfolio_over_20": 0.47
+ },
+ "limit_net_out": {
+  "n": 249,
+  "funds": 59,
+  "repurchases_bn": 21.16,
+  "median": {
+   "red": 0.051,
+   "S": 0.342,
+   "dB": 0.0,
+   "use": 0.036,
+   "rest": 0.42,
+   "debt0": 0.047,
+   "w0": 0.039
+  },
+  "dollar_weighted": {
+   "S": 0.475,
+   "dB": -0.017,
+   "use": 0.013,
+   "rest": 0.529
+  },
+  "inflow_covers_all": 0.0,
+  "inflow_over_20": 0.707,
+  "has_debt": 0.643,
+  "debt_rose_over_20": 0.309,
+  "debt_fell_over_20": 0.197,
+  "cash_over_20": 0.357,
+  "portfolio_over_20": 0.635
+ },
+ "limit_low_inflow": {
+  "n": 170,
+  "funds": 49,
+  "repurchases_bn": 11.13,
+  "median": {
+   "red": 0.051,
+   "S": 0.245,
+   "dB": 0.0,
+   "use": 0.02,
+   "rest": 0.592,
+   "debt0": 0.056,
+   "w0": 0.031
+  },
+  "dollar_weighted": {
+   "S": 0.251,
+   "dB": 0.058,
+   "use": 0.046,
+   "rest": 0.645
+  },
+  "inflow_covers_all": 0.0,
+  "inflow_over_20": 0.571,
+  "has_debt": 0.671,
+  "debt_rose_over_20": 0.318,
+  "debt_fell_over_20": 0.224,
+  "cash_over_20": 0.335,
+  "portfolio_over_20": 0.741
+ },
+ "limit_no_cliffwater": {
+  "n": 357,
+  "funds": 82,
+  "repurchases_bn": 19.75,
+  "median": {
+   "red": 0.053,
+   "S": 0.525,
+   "dB": 0.0,
+   "use": 0.022,
+   "rest": 0.111,
+   "debt0": 0.033,
+   "w0": 0.047
+  },
+  "dollar_weighted": {
+   "S": 0.695,
+   "dB": 0.078,
+   "use": 0.044,
+   "rest": 0.183
+  },
+  "inflow_covers_all": 0.311,
+  "inflow_over_20": 0.796,
+  "has_debt": 0.566,
+  "debt_rose_over_20": 0.272,
+  "debt_fell_over_20": 0.168,
+  "cash_over_20": 0.347,
+  "portfolio_over_20": 0.476
+ },
+ "by_position": {
+  "1": {
+   "n": 134,
+   "inflow": 0.0604,
+   "repurchased": 0.0571,
+   "cash": 0.0663
+  },
+  "2": {
+   "n": 73,
+   "inflow": 0.0353,
+   "repurchased": 0.0525,
+   "cash": 0.0419
+  },
+  "3": {
+   "n": 44,
+   "inflow": 0.0318,
+   "repurchased": 0.0516,
+   "cash": 0.0466
+  },
+  "4": {
+   "n": 30,
+   "inflow": 0.0269,
+   "repurchased": 0.0509,
+   "cash": 0.0328
+  },
+  "5": {
+   "n": 21,
+   "inflow": 0.0238,
+   "repurchased": 0.0512,
+   "cash": 0.0436
+  },
+  "6": {
+   "n": 20,
+   "inflow": 0.0161,
+   "repurchased": 0.0512,
+   "cash": 0.0328
+  },
+  "7": {
+   "n": 44,
+   "inflow": 0.0133,
+   "repurchased": 0.0508,
+   "cash": 0.0304
+  }
+ },
+ "spells": {
+  "n": 30,
+  "fell": 24,
+  "first": 0.0583,
+  "last": 0.0143,
+  "last_below_1": 10
+ },
+ "statements": {
+  "periods": 58,
+  "funds": 34,
+  "purchases_cover_repurchases": 38,
+  "short_of_inflow": 39,
+  "short_but_buying": 35,
+  "drew_and_repaid": 27,
+  "total_bn": {
+   "red": 20.5,
+   "sold": 23.1,
+   "dist": 7.1,
+   "buy": 57.9,
+   "sell": 50.5,
+   "draw": 9.3,
+   "repay": 7.0
+  }
+ },
+ "model": [
+  {
+   "mu": 0.0032,
+   "m": 0.015,
+   "n": 0,
+   "buffer": 0.29578458035924493
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.015,
+   "n": 0.01,
+   "buffer": 0.04877190951959818
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.015,
+   "n": 0.014,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.015,
+   "n": 0.02,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.015,
+   "n": 0.035,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.025,
+   "n": 0,
+   "buffer": 0.1120429695388184
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.025,
+   "n": 0.01,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.025,
+   "n": 0.014,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.025,
+   "n": 0.02,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.025,
+   "n": 0.035,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.035,
+   "n": 0,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.035,
+   "n": 0.01,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.035,
+   "n": 0.014,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.035,
+   "n": 0.02,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.035,
+   "n": 0.035,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.05,
+   "n": 0,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.05,
+   "n": 0.01,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.05,
+   "n": 0.014,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.05,
+   "n": 0.02,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.0032,
+   "m": 0.05,
+   "n": 0.035,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.015,
+   "n": 0,
+   "buffer": 0.1222863685119223
+  },
+  {
+   "mu": 0.004,
+   "m": 0.015,
+   "n": 0.01,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.015,
+   "n": 0.014,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.015,
+   "n": 0.02,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.015,
+   "n": 0.035,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.025,
+   "n": 0,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.025,
+   "n": 0.01,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.025,
+   "n": 0.014,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.025,
+   "n": 0.02,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.025,
+   "n": 0.035,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.035,
+   "n": 0,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.035,
+   "n": 0.01,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.035,
+   "n": 0.014,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.035,
+   "n": 0.02,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.035,
+   "n": 0.035,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.05,
+   "n": 0,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.05,
+   "n": 0.01,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.05,
+   "n": 0.014,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.05,
+   "n": 0.02,
+   "buffer": 0.0
+  },
+  {
+   "mu": 0.004,
+   "m": 0.05,
+   "n": 0.035,
+   "buffer": 0.0
+  }
+ ]
+}
