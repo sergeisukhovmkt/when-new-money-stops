@@ -135,7 +135,9 @@ def figures():
     for d, c in zip((0, .01, .03, .05), col): ax[1].plot(100 * k, [100 * omega_C(Fund(cap=x, delta=d)) for x in k], color=c, label=f"$\\delta$ = {100*d:.0f}%")
     ax[1].axhline(5, color="grey", lw=.8, ls=":"); ax[1].text(8.6, 7, "5% buffer", fontsize=8, color="grey")
     ax[1].set(xlabel="cap, % of shares per quarter", ylabel="run-proof buffer, % of NAV", ylim=(0, 100), title="Cap against cash"); ax[1].legend(frameon=False, fontsize=8)
-    fig.tight_layout(); fig.savefig(FIG / "paths_frontier.pdf", metadata={"CreationDate": None}); plt.close(fig)
+    fig.tight_layout(); fig.savefig(FIG / "paths_frontier.pdf", metadata={"CreationDate": None})
+    if (FIG.parent.parent / "docs").is_dir(): fig.savefig(FIG.parent.parent / "docs" / "figure1.png", dpi=200)   # picture for the README
+    plt.close(fig)
     phi = {tuple(r[:5]): r[5] for r in json.load(open(RES / "phi_star.json"))}
     fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.6), sharey=True)
     for x, (nm, K, D) in zip(ax, CAPS[:2]):
